@@ -67,3 +67,15 @@ Learned:
 Commit:
 --------
 git commit -m "feat: configure PostgreSQL database connection"
+
+Request
+   ↓
+Router
+   ↓
+Schema Validation
+   ↓
+Service
+   ↓
+Model
+   ↓
+Database

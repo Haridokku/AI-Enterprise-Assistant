@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict 
 from pydantic import computed_field
 
 class Settings(BaseSettings):
@@ -14,6 +14,12 @@ class Settings(BaseSettings):
     database_password: str
     database_echo: bool
 
+    model_config = SettingsConfigDict(
+        env_file=".env", 
+        extra = "ignore"
+        # env_file_encoding="utf-8"
+        )
+
     @computed_field
     @property
     def database_url(self) -> str:
@@ -28,8 +34,7 @@ class Settings(BaseSettings):
 
     
 
-    class config:
-        env_file = ".env"
+    
 
 settings = Settings()
 
