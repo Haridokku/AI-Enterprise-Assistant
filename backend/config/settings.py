@@ -32,6 +32,9 @@ class Settings(BaseSettings):
             f"{self.database_name}"
         )
 
+    secret_key: str
+    algorithm: str
+    access_token_expire_minutes: int
     
 
     

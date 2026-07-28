@@ -5,6 +5,7 @@ from backend.config.settings import settings
 
 from backend.api.v1.health import router as health_router
 from backend.api.v1.user import router as user_router
+from backend.api.v1.auth import router as auth_router
 
 from fastapi import Depends
 from sqlalchemy.orm import Session
@@ -30,6 +31,10 @@ app.include_router(
         )
 app.include_router(
     user_router,
+    prefix = settings.api_v1_prefix
+)
+app.include_router(
+    auth_router,
     prefix = settings.api_v1_prefix
 )
 
